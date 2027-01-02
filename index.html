@@ -660,6 +660,27 @@
     color: var(--wood-soft);
     font-size: 11px;
   }
+
+  /* ---------- Moritz-Karte ---------- */
+  .moritz-card { background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:10px; margin:0 auto 18px; width:100%; max-width:420px; box-sizing:border-box; }
+  .moritz-head { display:flex; align-items:center; gap:10px; text-align:left; margin-bottom:8px; }
+  .moritz-head img { width:52px; height:52px; flex-shrink:0; border-radius:50%; object-fit:cover; object-position:top; }
+  .moritz-card .moritz-head h2 { font-size:17px; margin:0 0 2px; }
+  .moritz-card .moritz-head p { font-size:12.5px; line-height:1.35; margin:0; }
+  .moritz-actions { display:flex; gap:8px; }
+  .moritz-actions > * { flex:1; display:flex; align-items:center; justify-content:center; min-height:44px; padding:6px 8px; margin:0; font-size:14px; font-weight:600; border-radius:12px; box-sizing:border-box; }
+  .moritz-actions a { border:1.5px solid var(--pine); color:var(--pine); text-decoration:none; }
+
+  /* ---------- Handy: Startseite kompakter ---------- */
+  @media (max-width: 600px) {
+    .chat-scroll:has(#emptyState) { padding-top:10px; }
+    .input-bar { padding-top:8px; }
+    .input-inner { gap:6px; }
+    .contact-fields { flex-direction:row; }
+    .contact-fields input { min-width:0; }
+    textarea { min-height:52px; height:52px; padding:8px 12px; line-height:1.35; }
+    .attach-btn, .input-row-bottom .send { padding-top:8px; padding-bottom:8px; }
+  }
 </style>
 </head>
 <body>
@@ -1321,12 +1342,15 @@
 
 <div class="chat-scroll" id="chatScroll">
   <div class="empty-state" id="emptyState">
-    <div style="background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px; margin:0 auto 22px; max-width:420px;">
-      <img src="/moritz.jpg" alt="Moritz Straub" style="display:block; float:left; width:72px; height:72px; border-radius:50%; object-fit:cover; object-position:top; margin:0 12px 6px 0;">
-      <h2 style="margin:0 0 6px;">Hufrehe? Frag Moritz</h2>
-      <p style="margin:0 0 12px;">Spezialist für Hufbeschläge bei Hufrehe, mit über 45.000 Followern auf Facebook.</p>
-      <button type="button" class="send" id="hufreheCtaBtn" style="display:block; width:100%;">Moritz fragen</button>
-      <a href="https://www.facebook.com/share/v/1d7HG2kiib/" target="_blank" rel="noopener noreferrer" style="display:block; margin-top:10px; text-align:center; text-decoration:none; box-sizing:border-box; padding:11px 14px; border:1.5px solid var(--pine); border-radius:12px; color:var(--pine); font-weight:600;">Video ansehen: Moritz bei der Arbeit</a>
+    <div class="moritz-card">
+      <div class="moritz-head">
+        <img src="/moritz.jpg" alt="Moritz Straub">
+        <div><h2>Hufrehe? Frag Moritz</h2><p>Hufbeschlag-Spezialist, über 45.000 Follower auf Facebook</p></div>
+      </div>
+      <div class="moritz-actions">
+        <button type="button" class="send" id="hufreheCtaBtn">Moritz fragen</button>
+        <a href="https://www.facebook.com/share/v/1d7HG2kiib/" target="_blank" rel="noopener noreferrer">▶ Video ansehen</a>
+      </div>
     </div>
     <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
       <path d="M23 5C23 5 14 17 14 26C14 32.6 17.7 37 23 37C28.3 37 32 32.6 32 26C32 17 23 5 23 5Z" stroke="#8A7458" stroke-width="1.6" fill="none"/>
@@ -1344,8 +1368,8 @@
 <div class="input-bar">
   <div class="input-inner">
     <div class="contact-fields">
-      <input type="text" id="customerName" placeholder="Dein Name (freiwillig)" aria-label="Dein Name (freiwillig)">
-      <input type="text" id="customerContact" placeholder="WhatsApp oder E-Mail (freiwillig)" aria-label="Kontakt für Rückmeldung (freiwillig)">
+      <input type="text" id="customerName" placeholder="Name (freiwillig)" aria-label="Dein Name (freiwillig)">
+      <input type="text" id="customerContact" placeholder="WhatsApp/E-Mail" aria-label="Kontakt für Rückmeldung (freiwillig)">
     </div>
     <div class="attach-preview" id="attachPreview"></div>
     <textarea
