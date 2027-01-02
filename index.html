@@ -1320,7 +1320,11 @@
 
 <div class="chat-scroll" id="chatScroll">
   <div class="empty-state" id="emptyState">
-    <button type="button" class="send" id="hufreheCtaBtn" style="display:block; margin:0 auto 14px;">Hufrehe: frag Moritz</button>
+    <div style="background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px; margin:0 auto 22px; max-width:420px;">
+      <h2 style="margin:0 0 6px;">Hufrehe? Frag Moritz</h2>
+      <p style="margin:0 0 12px;">Spezialist für Hufbeschläge bei Hufrehe, mit über 60.000 Followern auf Facebook.</p>
+      <button type="button" class="send" id="hufreheCtaBtn" style="display:block; width:100%;">Moritz fragen</button>
+    </div>
     <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
       <path d="M23 5C23 5 14 17 14 26C14 32.6 17.7 37 23 37C28.3 37 32 32.6 32 26C32 17 23 5 23 5Z" stroke="#8A7458" stroke-width="1.6" fill="none"/>
       <path d="M23 12V37" stroke="#8A7458" stroke-width="1.2"/>
@@ -1659,6 +1663,11 @@ FOTOS:
   document.getElementById('hufreheCtaBtn').addEventListener('click', () => {
     document.getElementById('hufreheOverlay').classList.add('open');
   });
+  function openHufreheFromLink() {
+    if (location.hash === '#hufrehe') document.getElementById('hufreheOverlay').classList.add('open');
+  }
+  window.addEventListener('hashchange', openHufreheFromLink);
+  openHufreheFromLink();
   document.getElementById('hufreheDatenschutzLink').addEventListener('click', (e) => {
     e.preventDefault();
     document.getElementById('hufreheOverlay').classList.remove('open');
