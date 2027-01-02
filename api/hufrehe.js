@@ -28,7 +28,7 @@ export default async function handler(req, res) {
         from: 'Kräuteralm <onboarding@resend.dev>',
         to: ['peterrenner10@t-online.de'],
         subject: `Hufrehe-Anfrage für Moritz – ${String(name).slice(0, 80)}`,
-        text: `Neue Hufrehe-Anfrage (bitte an Moritz weiterleiten)\n\nName: ${name}\nKontakt: ${contact}\nFotos: ${attachments.length}\nEinwilligung zur Weitergabe an Moritz Straub (Ägypten): ja\n\nBeschreibung:\n${description}`,
+        text: `Neue Hufrehe-Anfrage (bitte an Moritz weiterleiten)\n\nName: ${name}\nKontakt: ${contact}\nFotos: ${attachments.length}\nEinwilligung zur Weitergabe an Moritz Straub: ja\n\nBeschreibung:\n${description}`,
         attachments
       })
     });
