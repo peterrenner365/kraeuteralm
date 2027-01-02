@@ -795,6 +795,35 @@
   </div>
 </div>
 
+<div class="about-overlay" id="hufreheOverlay">
+  <div class="about-panel">
+    <button class="about-close" id="hufreheClose" type="button" aria-label="Schließen">&times;</button>
+    <h2>Hufrehe: frag Moritz</h2>
+    <p class="about-bio">Moritz Straub ist ein alter Pferdefreund von mir und Spezialist für Hufbeschläge bei Hufrehe. Schick uns Fotos der Hufe und beschreibe kurz die Vorgeschichte.</p>
+    <p class="herb-warning" style="font-size:14px; margin:12px 0;"><strong>Bei einem akuten Schub sofort den Tierarzt vor Ort rufen!</strong></p>
+    <form id="hufreheForm" style="display:flex; flex-direction:column; gap:10px;">
+      <label class="waitlist-label">Dein Name
+        <input type="text" id="hufreheName" required maxlength="100">
+      </label>
+      <label class="waitlist-label">WhatsApp-Nummer oder E-Mail-Adresse
+        <input type="text" id="hufreheContact" required maxlength="150">
+      </label>
+      <label class="waitlist-label">Pferd und Vorgeschichte
+        <textarea id="hufreheText" required maxlength="3000" placeholder="Alter, Rasse, seit wann, bisherige Behandlung und Beschlag"></textarea>
+      </label>
+      <label class="waitlist-label">Fotos der Hufe (bis zu 3)
+        <input type="file" id="hufrehePhotos" accept="image/*" multiple>
+      </label>
+      <label class="waitlist-checkbox">
+        <input type="checkbox" id="hufreheConsent" required>
+        <span>Ich bin einverstanden, dass meine Angaben und Fotos an Peter gesendet und an Moritz Straub in Ägypten (außerhalb der EU) weitergeleitet werden. Mehr dazu in der <a href="#" id="hufreheDatenschutzLink" style="color:var(--pine); text-decoration:underline;">Datenschutzerklärung</a>.</span>
+      </label>
+      <p id="hufreheStatus" aria-live="polite" style="font-size:13px; margin:2px 0 0;"></p>
+      <button type="submit" class="send" id="hufreheSubmit" style="width:100%;">Anfrage abschicken</button>
+    </form>
+  </div>
+</div>
+
 <div class="about-overlay" id="kraeuterOverlay">
   <div class="about-panel">
     <button class="about-close" id="kraeuterClose" type="button" aria-label="Schließen">&times;</button>
@@ -1279,6 +1308,8 @@
       <p>Wenn du den Chat nutzt, wird deine eingegebene Nachricht (sowie ggf. hochgeladene Fotos) zur Erstellung einer Antwort an Anthropic PBC (USA) übermittelt, den Anbieter der verwendeten KI. Der Gesprächsverlauf wird ausschließlich in deinem Browser gespeichert und nicht auf einem Server abgelegt – er geht verloren, sobald du die Seite schließt oder neu lädst. Die Angabe von Name und WhatsApp-Nummer oder E-Mail-Adresse ist freiwillig. Ich erhalte als Betreiber bei jeder Anfrage automatisch eine E-Mail mit deiner Frage, der KI-Antwort und den Kontaktdaten, falls du welche angegeben hast, damit ich mich dann persönlich bei dir melden kann. Der Versand dieser E-Mail erfolgt über den Dienstleister Resend (USA). Bitte gib im Chat keine besonders sensiblen persönlichen Daten ein.</p>
       <p class="bio-subhead">4. Kontaktaufnahme</p>
       <p>Nutzt du den WhatsApp- oder E-Mail-Kontakt, verarbeite ich die von dir übermittelten Daten (Name, Nachricht, Kontaktdaten) zur Bearbeitung deiner Anfrage. Bei WhatsApp gilt zusätzlich die Datenschutzerklärung von Meta/WhatsApp, auf deren Verarbeitung ich keinen Einfluss habe.</p>
+      <p class="bio-subhead">Hufrehe-Anfrage</p>
+      <p>Nutzt du das Formular „Hufrehe: frag Moritz“, werden Name, Kontaktdaten, Beschreibung und Fotos über den E-Mail-Dienst Resend (USA) an mich gesendet. Mit deiner Einwilligung leite ich sie an Moritz Straub in Ägypten weiter. Ägypten liegt außerhalb der EU; ein Angemessenheitsbeschluss der EU besteht dafür nicht, dein Datenschutzniveau kann dort geringer sein. Du kannst deine Einwilligung jederzeit für die Zukunft widerrufen.</p>
       <p class="bio-subhead">5. Google Fonts</p>
       <p>Diese Seite lädt Schriftarten von Servern von Google (Google Ireland Limited bzw. Google LLC). Dabei wird deine IP-Adresse an Google übermittelt.</p>
       <p class="bio-subhead">6. Deine Rechte</p>
@@ -1289,6 +1320,7 @@
 
 <div class="chat-scroll" id="chatScroll">
   <div class="empty-state" id="emptyState">
+    <button type="button" class="send" id="hufreheCtaBtn" style="margin-bottom:14px;">Hufrehe: frag Moritz</button>
     <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
       <path d="M23 5C23 5 14 17 14 26C14 32.6 17.7 37 23 37C28.3 37 32 32.6 32 26C32 17 23 5 23 5Z" stroke="#8A7458" stroke-width="1.6" fill="none"/>
       <path d="M23 12V37" stroke="#8A7458" stroke-width="1.2"/>
@@ -1331,7 +1363,9 @@
 </div>
 
 <footer class="app-footer">
-  <button class="footer-link" id="impressumToggle" type="button">Impressum</button>
+  <button class="footer-link" id="hufreheToggle" type="button">Hufrehe</button>
+      <span>·</span>
+      <button class="footer-link" id="impressumToggle" type="button">Impressum</button>
   <span class="footer-dot">·</span>
   <button class="footer-link" id="datenschutzToggle" type="button">Datenschutz</button>
 </footer>
@@ -1620,6 +1654,61 @@ FOTOS:
       if (e.target === overlay) shut();
     });
   }
+
+  makeSimpleOverlay('hufreheToggle', 'hufreheOverlay', 'hufreheClose');
+  document.getElementById('hufreheCtaBtn').addEventListener('click', () => {
+    document.getElementById('hufreheOverlay').classList.add('open');
+  });
+  document.getElementById('hufreheDatenschutzLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('hufreheOverlay').classList.remove('open');
+    document.getElementById('datenschutzOverlay').classList.add('open');
+  });
+
+  document.getElementById('hufreheForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('hufreheStatus');
+    const button = document.getElementById('hufreheSubmit');
+    const name = document.getElementById('hufreheName').value.trim();
+    const contact = document.getElementById('hufreheContact').value.trim();
+    const description = document.getElementById('hufreheText').value.trim();
+    const consent = document.getElementById('hufreheConsent').checked;
+    const files = Array.from(document.getElementById('hufrehePhotos').files);
+
+    status.style.color = '#a33';
+    if (!name || !contact || !description || !consent) {
+      status.textContent = 'Bitte füll alle Felder aus und bestätige die Einwilligung.';
+      return;
+    }
+    if (files.length > 3) {
+      status.textContent = 'Bitte wähle höchstens 3 Fotos aus.';
+      return;
+    }
+
+    status.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Wird gesendet …';
+
+    try {
+      const photos = [];
+      for (const file of files) {
+        photos.push((await downscaleImage(file, 1280, 0.8)).base64);
+      }
+      const response = await fetch('/api/hufrehe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, contact, description, consent, photos })
+      });
+      if (!response.ok) throw new Error('Anfrage fehlgeschlagen');
+      e.target.reset();
+      status.style.color = 'var(--pine)';
+      status.textContent = 'Danke! Deine Anfrage ist angekommen.';
+    } catch (err) {
+      status.textContent = 'Das Absenden hat nicht funktioniert. Bitte versuch es noch einmal oder schreib mir über WhatsApp.';
+    }
+    button.disabled = false;
+    button.textContent = 'Anfrage abschicken';
+  });
 
   makeSimpleOverlay('impressumToggle', 'impressumOverlay', 'impressumClose');
   makeSimpleOverlay('datenschutzToggle', 'datenschutzOverlay', 'datenschutzClose');
